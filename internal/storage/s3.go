@@ -16,6 +16,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
+	"github.com/aws/smithy-go"
 )
 
 type Storage struct {
@@ -52,12 +53,21 @@ func (s *Storage) EnsureBucket(ctx context.Context) error {
 		return nil
 	}
 	_, err := s.client.HeadBucket(ctx, &s3.HeadBucketInput{Bucket: &s.bucket})
-	if err != nil {
+	var notFound *types.NotFound
+	var apiErr smithy.APIError
+	switch {
+	case errors.As(err, &notFound):
+		// Only create the bucket when storage says it doesn't exist (local dev).
 		_, err = s.client.CreateBucket(ctx, &s3.CreateBucketInput{Bucket: &s.bucket})
 		var owned *types.BucketAlreadyOwnedByYou
 		if errors.As(err, &owned) {
 			err = nil
 		}
+	case errors.As(err, &apiErr):
+		// Storage answered but refused (e.g. 403): production tokens are often
+		// limited to objects in one bucket and can't inspect the bucket itself.
+		// The bucket exists, so carry on; real problems show up on upload.
+		err = nil
 	}
 	if err == nil {
 		s.ready.Store(true)
