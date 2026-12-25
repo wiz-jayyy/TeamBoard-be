@@ -1,0 +1,15 @@
+# Build output
+bin/
+*.test
+*.out
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+tmp/

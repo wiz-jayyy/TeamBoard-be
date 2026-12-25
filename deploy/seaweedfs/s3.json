@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "teamboard",
+      "credentials": [{ "accessKey": "teamboard", "secretKey": "teamboard-dev-secret" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

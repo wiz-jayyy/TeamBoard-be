@@ -1,0 +1,13 @@
+# Live reload: `make dev` rebuilds and restarts the API when a .go file changes.
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o ./tmp/api ./cmd/api"
+  entrypoint = ["./tmp/api"]
+  include_ext = ["go"]
+  exclude_dir = ["tmp", "bin", "migrations"]
+  delay = 500
+
+[misc]
+  clean_on_exit = true
