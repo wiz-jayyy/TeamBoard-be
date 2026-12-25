@@ -1,0 +1,1764 @@
+basePath: /v1
+definitions:
+  handler.ErrorResponse:
+    properties:
+      error:
+        example: validation_error
+        type: string
+      message:
+        example: name is required
+        type: string
+    type: object
+  handler.acceptResponse:
+    properties:
+      workspace_id:
+        type: integer
+    type: object
+  handler.activityPage:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.Activity'
+        type: array
+      next_cursor:
+        type: integer
+    type: object
+  handler.authResponse:
+    properties:
+      access_token:
+        type: string
+      expires_at:
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+    type: object
+  handler.commentPage:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.Comment'
+        type: array
+      next_cursor:
+        type: integer
+    type: object
+  handler.commentRequest:
+    properties:
+      body:
+        example: Looks good to me!
+        maxLength: 5000
+        type: string
+    required:
+    - body
+    type: object
+  handler.confirmRequest:
+    properties:
+      content_type:
+        maxLength: 255
+        type: string
+      file_name:
+        maxLength: 255
+        type: string
+      object_key:
+        maxLength: 500
+        type: string
+    required:
+    - content_type
+    - file_name
+    - object_key
+    type: object
+  handler.createBoardRequest:
+    properties:
+      description:
+        maxLength: 1000
+        type: string
+      name:
+        example: Sprint 12
+        maxLength: 120
+        type: string
+    required:
+    - name
+    type: object
+  handler.createCardRequest:
+    properties:
+      title:
+        example: Write the README
+        maxLength: 200
+        type: string
+    required:
+    - title
+    type: object
+  handler.dataResponse-array_models_Board:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.Board'
+        type: array
+    type: object
+  handler.dataResponse-array_models_Card:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.Card'
+        type: array
+    type: object
+  handler.dataResponse-array_models_Invitation:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.Invitation'
+        type: array
+    type: object
+  handler.dataResponse-array_models_WorkspaceMember:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.WorkspaceMember'
+        type: array
+    type: object
+  handler.dataResponse-array_repository_WorkspaceWithRole:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/repository.WorkspaceWithRole'
+        type: array
+    type: object
+  handler.emailRequest:
+    properties:
+      email:
+        type: string
+    required:
+    - email
+    type: object
+  handler.inviteRequest:
+    properties:
+      email:
+        example: grace@example.com
+        type: string
+      role:
+        enum:
+        - admin
+        - member
+        - viewer
+        example: member
+        type: string
+    required:
+    - email
+    - role
+    type: object
+  handler.loginRequest:
+    properties:
+      email:
+        example: ada@example.com
+        type: string
+      password:
+        example: correct-horse-battery
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  handler.moveCardRequest:
+    properties:
+      index:
+        example: 0
+        minimum: 0
+        type: integer
+      list_id:
+        example: 3
+        type: integer
+    required:
+    - index
+    - list_id
+    type: object
+  handler.moveListRequest:
+    properties:
+      index:
+        example: 0
+        minimum: 0
+        type: integer
+    required:
+    - index
+    type: object
+  handler.nameRequest:
+    properties:
+      name:
+        example: Product team
+        maxLength: 120
+        type: string
+    required:
+    - name
+    type: object
+  handler.presignRequest:
+    properties:
+      content_type:
+        example: image/png
+        maxLength: 255
+        type: string
+      file_name:
+        example: design.png
+        maxLength: 255
+        type: string
+      size:
+        example: 204800
+        minimum: 1
+        type: integer
+    required:
+    - content_type
+    - file_name
+    - size
+    type: object
+  handler.registerRequest:
+    properties:
+      email:
+        example: ada@example.com
+        type: string
+      name:
+        example: Ada Lovelace
+        maxLength: 80
+        type: string
+      password:
+        example: correct-horse-battery
+        maxLength: 72
+        minLength: 8
+        type: string
+    required:
+    - email
+    - name
+    - password
+    type: object
+  handler.resetPasswordRequest:
+    properties:
+      password:
+        maxLength: 72
+        minLength: 8
+        type: string
+      token:
+        type: string
+    required:
+    - password
+    - token
+    type: object
+  handler.roleRequest:
+    properties:
+      role:
+        enum:
+        - admin
+        - member
+        - viewer
+        example: member
+        type: string
+    required:
+    - role
+    type: object
+  handler.tokenRequest:
+    properties:
+      token:
+        type: string
+    required:
+    - token
+    type: object
+  handler.updateBoardRequest:
+    properties:
+      description:
+        maxLength: 1000
+        type: string
+      name:
+        maxLength: 120
+        type: string
+    type: object
+  handler.updateCardRequest:
+    properties:
+      assignee_id:
+        example: 2
+        type: integer
+      description:
+        type: string
+      due_date:
+        example: "2027-01-31T17:00:00Z"
+        type: string
+      title:
+        type: string
+      version:
+        example: 1
+        minimum: 1
+        type: integer
+    required:
+    - version
+    type: object
+  handler.updateProfileRequest:
+    properties:
+      name:
+        maxLength: 80
+        type: string
+    required:
+    - name
+    type: object
+  handler.urlResponse:
+    properties:
+      url:
+        type: string
+    type: object
+  models.Activity:
+    properties:
+      action:
+        type: string
+      actor:
+        $ref: '#/definitions/models.User'
+      actor_id:
+        type: integer
+      board_id:
+        type: integer
+      created_at:
+        type: string
+      data:
+        type: object
+      entity_id:
+        type: integer
+      entity_type:
+        type: string
+      id:
+        type: integer
+      workspace_id:
+        type: integer
+    type: object
+  models.Attachment:
+    properties:
+      card_id:
+        type: integer
+      content_type:
+        type: string
+      created_at:
+        type: string
+      file_name:
+        type: string
+      id:
+        type: integer
+      size_bytes:
+        type: integer
+      uploader:
+        $ref: '#/definitions/models.User'
+      uploader_id:
+        type: integer
+    type: object
+  models.Board:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      lists:
+        items:
+          $ref: '#/definitions/models.List'
+        type: array
+      name:
+        type: string
+      updated_at:
+        type: string
+      workspace_id:
+        type: integer
+    type: object
+  models.Card:
+    properties:
+      assignee:
+        $ref: '#/definitions/models.User'
+      assignee_id:
+        type: integer
+      attachment_count:
+        type: integer
+      attachments:
+        items:
+          $ref: '#/definitions/models.Attachment'
+        type: array
+      board_id:
+        type: integer
+      comment_count:
+        description: Filled by a subquery on board reads, not a real column.
+        type: integer
+      comments:
+        items:
+          $ref: '#/definitions/models.Comment'
+        type: array
+      created_at:
+        type: string
+      created_by_id:
+        type: integer
+      description:
+        type: string
+      due_date:
+        type: string
+      id:
+        type: integer
+      list_id:
+        type: integer
+      position:
+        type: number
+      title:
+        type: string
+      updated_at:
+        type: string
+      version:
+        type: integer
+    type: object
+  models.Comment:
+    properties:
+      author:
+        $ref: '#/definitions/models.User'
+      author_id:
+        type: integer
+      body:
+        type: string
+      card_id:
+        type: integer
+      created_at:
+        type: string
+      id:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  models.Invitation:
+    properties:
+      accepted_at:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      expires_at:
+        type: string
+      id:
+        type: integer
+      invited_by:
+        $ref: '#/definitions/models.User'
+      invited_by_id:
+        type: integer
+      role:
+        type: string
+      workspace:
+        $ref: '#/definitions/models.Workspace'
+      workspace_id:
+        type: integer
+    type: object
+  models.List:
+    properties:
+      board_id:
+        type: integer
+      cards:
+        items:
+          $ref: '#/definitions/models.Card'
+        type: array
+      created_at:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      position:
+        type: number
+      updated_at:
+        type: string
+    type: object
+  models.User:
+    properties:
+      avatar_url:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      email_verified_at:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.Workspace:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      owner_id:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  models.WorkspaceMember:
+    properties:
+      joined_at:
+        type: string
+      role:
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+      user_id:
+        type: integer
+      workspace_id:
+        type: integer
+    type: object
+  repository.WorkspaceWithRole:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      owner_id:
+        type: integer
+      role:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  service.InvitationPreview:
+    properties:
+      accepted:
+        type: boolean
+      email:
+        type: string
+      expired:
+        type: boolean
+      expires_at:
+        type: string
+      invited_by:
+        type: string
+      role:
+        type: string
+      workspace_name:
+        type: string
+    type: object
+  service.UploadTicket:
+    properties:
+      expires_at:
+        type: string
+      headers:
+        additionalProperties:
+          type: string
+        type: object
+      object_key:
+        type: string
+      upload_url:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: Backend for TeamBoard, a collaborative Kanban board.
+  title: TeamBoard API
+  version: "1.0"
+paths:
+  /attachments/{id}:
+    delete:
+      parameters:
+      - description: Attachment ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete your own attachment (admins can delete any)
+      tags:
+      - attachments
+  /attachments/{id}/url:
+    get:
+      parameters:
+      - description: Attachment ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.urlResponse'
+      security:
+      - BearerAuth: []
+      summary: Get a short-lived download URL for an attachment
+      tags:
+      - attachments
+  /auth/forgot-password:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Email
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.emailRequest'
+      responses:
+        "204":
+          description: No Content
+      summary: Email a password-reset link (always returns 204, even for unknown emails)
+      tags:
+      - auth
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.loginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.authResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "429":
+          description: Too Many Requests
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Log in with email and password
+      tags:
+      - auth
+  /auth/logout:
+    post:
+      responses:
+        "204":
+          description: No Content
+      summary: Log out (revokes the refresh token and clears the cookie)
+      tags:
+      - auth
+  /auth/me:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.User'
+      security:
+      - BearerAuth: []
+      summary: Get the logged-in user
+      tags:
+      - auth
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Profile
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.updateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.User'
+      security:
+      - BearerAuth: []
+      summary: Update the logged-in user's profile
+      tags:
+      - auth
+  /auth/oauth/{provider}:
+    get:
+      parameters:
+      - description: github or google
+        in: path
+        name: provider
+        required: true
+        type: string
+      responses:
+        "302":
+          description: Found
+      summary: 'Start OAuth login: redirects to GitHub or Google'
+      tags:
+      - auth
+  /auth/oauth/{provider}/callback:
+    get:
+      parameters:
+      - description: github or google
+        in: path
+        name: provider
+        required: true
+        type: string
+      responses:
+        "302":
+          description: Found
+      summary: 'OAuth callback: the provider redirects here; we log the user in and
+        redirect to the app'
+      tags:
+      - auth
+  /auth/providers:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              items:
+                type: string
+              type: array
+            type: object
+      summary: List the enabled OAuth providers
+      tags:
+      - auth
+  /auth/refresh:
+    post:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.authResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Get a new access token using the refresh-token cookie (rotates the
+        cookie)
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Account details
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.registerRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/handler.authResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Create an account (also creates a personal workspace and sends a verification
+        email)
+      tags:
+      - auth
+  /auth/resend-verification:
+    post:
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Send the verification email again
+      tags:
+      - auth
+  /auth/reset-password:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Token and new password
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.resetPasswordRequest'
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Set a new password with the token from the reset email (logs out all
+        devices)
+      tags:
+      - auth
+  /auth/verify-email:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Token
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.tokenRequest'
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: Confirm an email address with the token from the verification email
+      tags:
+      - auth
+  /boards/{id}:
+    delete:
+      parameters:
+      - description: Board ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete a board (admin)
+      tags:
+      - boards
+    get:
+      description: Served from the Redis cache when possible (see the X-Cache response
+        header).
+      parameters:
+      - description: Board ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Board'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get a board with all its lists and cards
+      tags:
+      - boards
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Board ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Fields to change
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.updateBoardRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Board'
+      security:
+      - BearerAuth: []
+      summary: Rename a board or change its description (member)
+      tags:
+      - boards
+  /boards/{id}/activity:
+    get:
+      parameters:
+      - description: Board ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Cursor
+        in: query
+        name: before
+        type: integer
+      - description: Page size (max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.activityPage'
+      security:
+      - BearerAuth: []
+      summary: 'Board activity feed (cursor pagination: pass next_cursor as ?before=)'
+      tags:
+      - activity
+  /boards/{id}/lists:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Board ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: List
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.nameRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.List'
+      security:
+      - BearerAuth: []
+      summary: Add a list at the end of a board (member)
+      tags:
+      - lists
+  /boards/{id}/ws:
+    get:
+      description: Connect with ws://host/v1/boards/{id}/ws?token=<access token>.
+        Receives JSON events like {"type":"card.moved","board_id":1,"actor_id":2,"data":{...}}
+        and {"type":"presence","data":{"users":[...]}}.
+      parameters:
+      - description: Board ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Access token
+        in: query
+        name: token
+        required: true
+        type: string
+      responses:
+        "101":
+          description: Switching Protocols
+      summary: Live updates for a board over WebSocket
+      tags:
+      - realtime
+  /cards/{id}:
+    delete:
+      parameters:
+      - description: Card ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete a card (member)
+      tags:
+      - cards
+    get:
+      parameters:
+      - description: Card ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Card'
+      security:
+      - BearerAuth: []
+      summary: Get a card with its assignee and attachments
+      tags:
+      - cards
+    patch:
+      consumes:
+      - application/json
+      description: Send the card's current `version`. If someone else changed the
+        card since you loaded it, you get 409 Conflict instead of silently overwriting
+        their change.
+      parameters:
+      - description: Card ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Fields to change
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.updateCardRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Card'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update a card (member)
+      tags:
+      - cards
+  /cards/{id}/attachments:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Card ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Uploaded file
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.confirmRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Attachment'
+      security:
+      - BearerAuth: []
+      summary: 'Step 2 of an upload: record the uploaded file (member)'
+      tags:
+      - attachments
+  /cards/{id}/attachments/presign:
+    post:
+      consumes:
+      - application/json
+      description: PUT the file to upload_url with the returned headers, then call
+        the confirm endpoint.
+      parameters:
+      - description: Card ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: File info
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.presignRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/service.UploadTicket'
+      security:
+      - BearerAuth: []
+      summary: 'Step 1 of an upload: get a presigned URL (member)'
+      tags:
+      - attachments
+  /cards/{id}/comments:
+    get:
+      parameters:
+      - description: Card ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Cursor
+        in: query
+        name: before
+        type: integer
+      - description: Page size (max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.commentPage'
+      security:
+      - BearerAuth: []
+      summary: List a card's comments, newest first (cursor pagination)
+      tags:
+      - comments
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Card ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Makes retries safe
+        in: header
+        name: Idempotency-Key
+        type: string
+      - description: Comment
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.commentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Comment'
+      security:
+      - BearerAuth: []
+      summary: Comment on a card (member)
+      tags:
+      - comments
+  /cards/{id}/move:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Card ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Target list and index
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.moveCardRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Card'
+      security:
+      - BearerAuth: []
+      summary: Move a card to a list and position (0 = top) (member)
+      tags:
+      - cards
+  /comments/{id}:
+    delete:
+      parameters:
+      - description: Comment ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete your own comment (admins can delete any)
+      tags:
+      - comments
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Comment ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Comment
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.commentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Comment'
+      security:
+      - BearerAuth: []
+      summary: Edit your own comment
+      tags:
+      - comments
+  /healthz:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 'Liveness check: is the process running?'
+      tags:
+      - health
+  /invitations/{token}:
+    get:
+      parameters:
+      - description: Invitation token
+        in: path
+        name: token
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/service.InvitationPreview'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      summary: See what an invitation is for (public)
+      tags:
+      - invitations
+  /invitations/{token}/accept:
+    post:
+      parameters:
+      - description: Invitation token
+        in: path
+        name: token
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.acceptResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Accept an invitation (must be logged in as the invited email)
+      tags:
+      - invitations
+  /lists/{id}:
+    delete:
+      parameters:
+      - description: List ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete a list and its cards (member)
+      tags:
+      - lists
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: List ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: New name
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.nameRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.List'
+      security:
+      - BearerAuth: []
+      summary: Rename a list (member)
+      tags:
+      - lists
+  /lists/{id}/cards:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: List ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Makes retries safe
+        in: header
+        name: Idempotency-Key
+        type: string
+      - description: Card
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.createCardRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Card'
+      security:
+      - BearerAuth: []
+      summary: Add a card at the bottom of a list (member)
+      tags:
+      - cards
+  /lists/{id}/move:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: List ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Target index
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.moveListRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.List'
+      security:
+      - BearerAuth: []
+      summary: Move a list to a new position (0 = first) (member)
+      tags:
+      - lists
+  /readyz:
+    get:
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "503":
+          description: Service Unavailable
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 'Readiness check: can we serve traffic (Postgres and Redis reachable)?'
+      tags:
+      - health
+  /workspaces:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.dataResponse-array_repository_WorkspaceWithRole'
+      security:
+      - BearerAuth: []
+      summary: List my workspaces (with my role in each)
+      tags:
+      - workspaces
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Workspace
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.nameRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/repository.WorkspaceWithRole'
+      security:
+      - BearerAuth: []
+      summary: Create a workspace (you become its owner)
+      tags:
+      - workspaces
+  /workspaces/{wsID}:
+    delete:
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Delete a workspace (owner)
+      tags:
+      - workspaces
+    get:
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/repository.WorkspaceWithRole'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get a workspace
+      tags:
+      - workspaces
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      - description: New name
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.nameRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/repository.WorkspaceWithRole'
+      security:
+      - BearerAuth: []
+      summary: Rename a workspace (admin)
+      tags:
+      - workspaces
+  /workspaces/{wsID}/activity:
+    get:
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      - description: Cursor
+        in: query
+        name: before
+        type: integer
+      - description: Page size (max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.activityPage'
+      security:
+      - BearerAuth: []
+      summary: 'Workspace activity feed (cursor pagination: pass next_cursor as ?before=)'
+      tags:
+      - activity
+  /workspaces/{wsID}/boards:
+    get:
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.dataResponse-array_models_Board'
+      security:
+      - BearerAuth: []
+      summary: List boards in a workspace
+      tags:
+      - boards
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      - description: Makes retries safe
+        in: header
+        name: Idempotency-Key
+        type: string
+      - description: Board
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.createBoardRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Board'
+      security:
+      - BearerAuth: []
+      summary: Create a board (member). It starts with To do / In progress / Done
+        lists.
+      tags:
+      - boards
+  /workspaces/{wsID}/invitations:
+    get:
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.dataResponse-array_models_Invitation'
+      security:
+      - BearerAuth: []
+      summary: List pending invitations (admin)
+      tags:
+      - invitations
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      - description: Invitation
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.inviteRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Invitation'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Invite someone by email (admin)
+      tags:
+      - invitations
+  /workspaces/{wsID}/invitations/{id}:
+    delete:
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      - description: Invitation ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Cancel a pending invitation (admin)
+      tags:
+      - invitations
+  /workspaces/{wsID}/members:
+    get:
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.dataResponse-array_models_WorkspaceMember'
+      security:
+      - BearerAuth: []
+      summary: List workspace members
+      tags:
+      - members
+  /workspaces/{wsID}/members/{userID}:
+    delete:
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      - description: User ID
+        in: path
+        name: userID
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Remove a member (admin), or leave the workspace (your own user ID)
+      tags:
+      - members
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      - description: User ID
+        in: path
+        name: userID
+        required: true
+        type: integer
+      - description: Role
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/handler.roleRequest'
+      responses:
+        "204":
+          description: No Content
+      security:
+      - BearerAuth: []
+      summary: Change a member's role (owner)
+      tags:
+      - members
+  /workspaces/{wsID}/search:
+    get:
+      parameters:
+      - description: Workspace ID
+        in: path
+        name: wsID
+        required: true
+        type: integer
+      - description: Search text
+        in: query
+        name: q
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.dataResponse-array_models_Card'
+      security:
+      - BearerAuth: []
+      summary: Search cards in a workspace (full-text, prefix matching)
+      tags:
+      - search
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer " followed by the access token from /auth/login.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
