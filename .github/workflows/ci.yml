@@ -1,0 +1,38 @@
+# Runs on every pull request and push to main (once the repo is on GitHub).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Lint
+        uses: golangci/golangci-lint-action@v8
+        with:
+          version: latest
+
+      - name: Unit tests (race detector)
+        run: go test -race ./...
+
+      - name: Integration tests (Postgres + Redis via testcontainers)
+        run: go test -race -tags=integration -count=1 ./tests/...
+
+      - name: Build Docker image
+        run: docker build -t teamboard-be:ci .
+
+  # deploy:
+  #   needs: test
+  #   if: github.ref == 'refs/heads/main'
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
